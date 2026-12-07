@@ -84,9 +84,9 @@ class ScreenshotTest {
         waitForText("Left to spend")
         shot("07-overview-dark")
 
-        runBlocking { c.settingsRepository.setBudgetMode(BudgetMode.SIMPLE) }
-        compose.waitForIdle()
-        shot("08-overview-simple-dark")
+        runBlocking { c.settingsRepository.setBudgetMode(BudgetMode.SIMPLE); c.settingsRepository.setAmoledBlack(true) }
+        waitForText("Net")
+        shot("08-overview-simple-amoled")
     }
 
     /** A realistic month for a Canadian with a $2,500 cap. */

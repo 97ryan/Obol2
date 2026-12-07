@@ -115,9 +115,9 @@ internal fun darkScheme(s: PaletteSeeds): ColorScheme {
         onTertiary = lerp(s.tertiaryDark, Black, 0.72f),
         tertiaryContainer = lerp(s.tertiaryDark, Black, 0.64f),
         onTertiaryContainer = lerp(s.tertiaryDark, White, 0.65f),
-        background = lerp(n, Black, 0.89f),
+        background = lerp(n, Black, 0.87f),
         onBackground = lerp(n, White, 0.85f),
-        surface = lerp(n, Black, 0.89f),
+        surface = lerp(n, Black, 0.87f),
         onSurface = lerp(n, White, 0.85f),
         surfaceVariant = lerp(n, Black, 0.62f),
         onSurfaceVariant = lerp(n, White, 0.62f),
@@ -126,13 +126,15 @@ internal fun darkScheme(s: PaletteSeeds): ColorScheme {
         inverseOnSurface = lerp(n, Black, 0.80f),
         outline = lerp(n, White, 0.18f),
         outlineVariant = lerp(n, Black, 0.58f),
-        surfaceBright = lerp(n, Black, 0.70f),
-        surfaceDim = lerp(n, Black, 0.89f),
-        surfaceContainerLowest = lerp(n, Black, 0.93f),
-        surfaceContainerLow = lerp(n, Black, 0.86f),
-        surfaceContainer = lerp(n, Black, 0.83f),
-        surfaceContainerHigh = lerp(n, Black, 0.79f),
-        surfaceContainerHighest = lerp(n, Black, 0.75f),
+        // Containers step up clearly from the background so cards stay
+        // visible in dark mode.
+        surfaceBright = lerp(n, Black, 0.62f),
+        surfaceDim = lerp(n, Black, 0.87f),
+        surfaceContainerLowest = lerp(n, Black, 0.92f),
+        surfaceContainerLow = lerp(n, Black, 0.80f),
+        surfaceContainer = lerp(n, Black, 0.76f),
+        surfaceContainerHigh = lerp(n, Black, 0.71f),
+        surfaceContainerHighest = lerp(n, Black, 0.66f),
     )
 }
 
@@ -142,11 +144,11 @@ internal fun ColorScheme.toAmoled(): ColorScheme = copy(
     surface = Black,
     surfaceDim = Black,
     surfaceContainerLowest = Black,
-    surfaceContainerLow = Color(0xFF0A0A0A),
-    surfaceContainer = Color(0xFF111111),
-    surfaceContainerHigh = Color(0xFF181818),
-    surfaceContainerHighest = Color(0xFF202020),
-    surfaceBright = Color(0xFF262626),
+    surfaceContainerLow = Color(0xFF141414),
+    surfaceContainer = Color(0xFF191919),
+    surfaceContainerHigh = Color(0xFF202020),
+    surfaceContainerHighest = Color(0xFF292929),
+    surfaceBright = Color(0xFF2E2E2E),
 )
 
 /**
