@@ -16,7 +16,7 @@ An *obol* was a small silver coin in ancient Greece, the everyday unit of spendi
 - **Material You**: wallpaper colours, five curated palettes (Olive, Slate, Terracotta, Cobalt, Mono), light/dark/system and pure-black AMOLED.
 - **Any currency**, formatted for your locale, with tabular numerals so figures line up.
 - **Your data**: JSON backup/restore and CSV export/import through the system file picker.
-- **Private by construction**: the app requests **no permissions at all**, not even `INTERNET`. No Google Play Services, Firebase, analytics or proprietary SDKs.
+- **Private by construction**: no `INTERNET` permission and no runtime permissions. The only manifest entry is AndroidX's app-private broadcast-guard permission. No Google Play Services, Firebase, analytics or proprietary SDKs.
 
 ## How amortization works
 

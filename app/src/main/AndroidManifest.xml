@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Obol requests no permissions at all — in particular no INTERNET permission.
+  Obol declares no permissions — in particular no INTERNET permission. (AndroidX
+  Core merges in an app-private DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION, which
+  grants nothing and is only used to guard the app's own broadcasts.)
   Everything is stored on-device; import/export goes through the system file
   picker (Storage Access Framework), which needs no permission either.
 -->

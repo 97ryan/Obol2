@@ -30,7 +30,6 @@ interface CategoryRepository {
     suspend fun setHidden(id: Long, hidden: Boolean)
     /** Deleting a category moves its items to "Uncategorized"; nothing else is lost. */
     suspend fun delete(id: Long)
-    suspend fun reorder(idsInOrder: List<Long>)
 }
 
 interface PeriodicExpenseRepository {
