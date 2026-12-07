@@ -1,0 +1,19 @@
+{
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-07",
+      "title": "First release",
+      "changes": [
+        "Monthly budget cap with a live remaining balance, pace marker and month-end projection.",
+        "Simple (cashflow) and Detailed (categorised) modes. Switching never deletes anything.",
+        "Periodic expenses amortized into a fair monthly share, e.g. $50 every 3.5 months counts $14.29 each month.",
+        "Log real lump-sum purchases without double-counting them against your budget.",
+        "Material You theming with wallpaper colours, five curated palettes and a pure-black AMOLED mode.",
+        "Any currency, formatted for your locale.",
+        "JSON backup and restore, plus CSV export and import.",
+        "No internet permission. Your data never leaves the device."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+Minimal, private monthly budget with smart amortization of periodic costs.

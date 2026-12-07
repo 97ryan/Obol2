@@ -1,0 +1,1 @@
+First release: monthly budget cap, Simple and Detailed modes, amortized periodic expenses, Material You theming, any currency, and JSON/CSV import and export. No internet permission.

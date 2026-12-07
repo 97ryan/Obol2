@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Obol</string>
+
+    <!-- Navigation -->
+    <string name="nav_overview">Overview</string>
+    <string name="nav_activity">Activity</string>
+    <string name="nav_periodic">Periodic</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Generic actions -->
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="close">Close</string>
+    <string name="back">Back</string>
+    <string name="next">Next</string>
+    <string name="add">Add</string>
+    <string name="log">Log</string>
+    <string name="show">Show</string>
+    <string name="hide">Hide</string>
+    <string name="optional">Optional</string>
+    <string name="choose_file">Choose file</string>
+
+    <!-- Onboarding -->
+    <string name="welcome_title">Welcome to Obol</string>
+    <string name="welcome_body">A calm, minimalist budget. Set a monthly cap, log what goes out, and spread lumpy costs (supplements, car services, annual subscriptions) evenly across the months they really cover.</string>
+    <string name="welcome_privacy_title">Your data stays on this phone</string>
+    <string name="welcome_privacy_body">No accounts, no ads, no tracking. Obol doesn\'t even have internet access.</string>
+    <string name="onboarding_budget_title">Your monthly budget</string>
+    <string name="onboarding_budget_body">How much do you want to spend each month, all in?</string>
+    <string name="onboarding_budget_hint">Leave it blank to just track spending. You can change this any time.</string>
+    <string name="onboarding_mode_title">How detailed?</string>
+    <string name="onboarding_mode_body">Switch whenever you like: nothing is ever deleted when you change modes.</string>
+    <string name="get_started">Get started</string>
+
+    <!-- Modes -->
+    <string name="mode_simple">Simple</string>
+    <string name="mode_detailed">Detailed</string>
+    <string name="mode_simple_description">Cashflow only: money in, money out. The fastest way to stay on budget.</string>
+    <string name="mode_detailed_description">Every expense gets a category, so you can see where the money goes. Items logged in Simple mode show up as Uncategorized.</string>
+
+    <!-- Overview -->
+    <string name="previous_month">Previous month</string>
+    <string name="next_month">Next month</string>
+    <string name="jump_to_current_month">Jump to this month</string>
+    <string name="left_to_spend">Left to spend</string>
+    <string name="over_budget_by">Over budget by</string>
+    <string name="of_budget">of %1$s budget</string>
+    <string name="spent_this_month">Spent this month</string>
+    <string name="no_budget_body">Set a monthly budget to see what\'s left and how your pace is tracking.</string>
+    <string name="set_budget">Set budget</string>
+    <string name="one_off">One-off</string>
+    <string name="amortized">Amortized</string>
+    <string name="amortized_monthly">Amortized (monthly share)</string>
+    <string name="pace_under">Under pace</string>
+    <string name="pace_on_track">On track</string>
+    <string name="pace_over">Ahead of pace, ease off a little</string>
+    <string name="pace_exceeded">Over budget</string>
+    <plurals name="daily_allowance">
+        <item quantity="one">%1$s available today</item>
+        <item quantity="other">%1$s a day for the next %2$d days</item>
+    </plurals>
+    <string name="projected">Projected month total: %1$s</string>
+    <string name="month_closed">Month closed · %1$s spent</string>
+    <string name="month_upcoming">Upcoming month · amortized costs already count</string>
+    <string name="money_in">In</string>
+    <string name="money_out">Out</string>
+    <string name="net">Net</string>
+    <string name="income">Income</string>
+    <string name="expense">Expense</string>
+    <string name="by_category">Spending by category</string>
+    <plurals name="one_off_count">
+        <item quantity="one">%1$d one-off purchase</item>
+        <item quantity="other">%1$d one-off purchases</item>
+    </plurals>
+    <string name="percent_of_budget">%1$d%% of your budget</string>
+    <string name="recent">Recent</string>
+    <string name="see_all">See all</string>
+    <string name="empty_month_title">Nothing logged yet</string>
+    <string name="empty_month_body">Tap Add to record an expense or income for this month.</string>
+    <string name="uncategorized">Uncategorized</string>
+
+    <!-- Activity -->
+    <string name="today">Today</string>
+    <string name="yesterday">Yesterday</string>
+    <string name="filter_all">All</string>
+    <string name="filter_expenses">Expenses</string>
+    <string name="filter_income">Income</string>
+    <string name="add_transaction">Add transaction</string>
+
+    <!-- Transaction editor -->
+    <string name="new_transaction">New entry</string>
+    <string name="edit_transaction">Edit entry</string>
+    <string name="amount">Amount</string>
+    <string name="category">Category</string>
+    <string name="date">Date</string>
+    <string name="note">Note</string>
+    <string name="delete_transaction_title">Delete this entry?</string>
+    <string name="amortized_purchase_label">Amortized · not counted again</string>
+    <string name="amortized_purchase_explainer">A logged purchase of a periodic item. Its cost is already spread across months, so it isn\'t counted again here.</string>
+
+    <!-- Periodic -->
+    <string name="add_periodic">Add periodic</string>
+    <string name="amortized_per_month">Amortized per month</string>
+    <string name="amortized_explainer">Lumpy purchases spread evenly so they never spike a single month. That\'s %1$s a year.</string>
+    <string name="empty_periodic_title">No periodic costs yet</string>
+    <string name="empty_periodic_body">Add things you buy every few weeks or months, like supplements, car services or annual plans, and Obol will budget a fair share each month.</string>
+    <string name="stopped">Stopped</string>
+    <string name="per_month">/ month</string>
+    <string name="per_month_short">/mo</string>
+    <string name="due_today">Due today</string>
+    <plurals name="due_in_days">
+        <item quantity="one">Due tomorrow</item>
+        <item quantity="other">Due in %1$d days</item>
+    </plurals>
+    <plurals name="overdue_by_days">
+        <item quantity="one">Overdue by %1$d day</item>
+        <item quantity="other">Overdue by %1$d days</item>
+    </plurals>
+    <string name="every_day">every day</string>
+    <string name="every_week">every week</string>
+    <string name="every_month">every month</string>
+    <string name="every_year">every year</string>
+    <string name="every_n_days">every %1$s days</string>
+    <string name="every_n_weeks">every %1$s weeks</string>
+    <string name="every_n_months">every %1$s months</string>
+    <string name="every_n_years">every %1$s years</string>
+    <string name="unit_days">Days</string>
+    <string name="unit_weeks">Weeks</string>
+    <string name="unit_months">Months</string>
+    <string name="unit_years">Years</string>
+
+    <!-- Periodic editor -->
+    <string name="new_periodic">New periodic cost</string>
+    <string name="edit_periodic">Edit periodic cost</string>
+    <string name="item_name">Item name</string>
+    <string name="item_name_hint">e.g. Supplements</string>
+    <string name="total_cost">Total cost each time</string>
+    <string name="repeats_every">Bought every…</string>
+    <string name="interval">Interval</string>
+    <string name="counts_toward_budget">Counts toward each month\'s budget</string>
+    <string name="amortization_formula">%1$s ÷ %2$s months</string>
+    <string name="counts_from">Counts from</string>
+    <string name="last_purchased">Last purchased</string>
+    <string name="log_purchase">Log purchase</string>
+    <string name="log_purchase_explainer">Logging the actual purchase records the cash going out and resets the due date, without counting it against your budget twice.</string>
+    <string name="log_purchase_dialog_body">Record the real lump-sum payment. It\'s already amortized, so it won\'t eat into this month\'s budget again.</string>
+    <string name="stop_tracking">Stop</string>
+    <string name="resume_tracking">Resume</string>
+    <string name="delete_periodic_title">Delete this periodic cost?</string>
+    <string name="delete_periodic_body">It will stop counting in every month, past and future, and any purchases logged against it are deleted too. To keep its history, use Stop instead.</string>
+
+    <!-- Settings -->
+    <string name="section_budget">Budget</string>
+    <string name="section_appearance">Appearance</string>
+    <string name="section_data">Your data</string>
+    <string name="section_about">About</string>
+    <string name="monthly_budget">Monthly budget</string>
+    <string name="not_set">Not set</string>
+    <string name="budget_zero_hint">Set to 0 or leave blank to track without a cap.</string>
+    <string name="tracking_mode">Tracking mode</string>
+    <string name="manage_categories">Categories</string>
+    <string name="currency">Currency</string>
+    <string name="search_currencies">Search currencies</string>
+    <string name="theme">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="amoled_black">Pure black</string>
+    <string name="amoled_black_description">True black backgrounds in dark mode. Easy on OLED screens and batteries.</string>
+    <string name="amoled_black_inactive">Applies when dark mode is on.</string>
+    <string name="accent_colour">Accent colour</string>
+    <string name="accent_dynamic">Wallpaper</string>
+    <string name="accent_olive">Olive</string>
+    <string name="accent_slate">Slate</string>
+    <string name="accent_terracotta">Terracotta</string>
+    <string name="accent_cobalt">Cobalt</string>
+    <string name="accent_monochrome">Mono</string>
+    <string name="dynamic_unavailable">Wallpaper colours need Android 12 or newer, so Olive is used instead.</string>
+    <string name="export_backup">Export backup</string>
+    <string name="export_backup_description">Everything, as a JSON file you can restore later</string>
+    <string name="export_csv">Export to CSV</string>
+    <string name="export_csv_description">Transactions for spreadsheets</string>
+    <string name="restore_backup">Restore backup</string>
+    <string name="restore_backup_description">Replace all data with an Obol JSON backup</string>
+    <string name="import_csv">Import CSV</string>
+    <string name="import_csv_description">Add transactions from a spreadsheet</string>
+    <string name="restore_confirm_title">Replace all data?</string>
+    <string name="restore_confirm_body">Restoring a backup replaces every transaction, periodic cost and category on this device, plus your budget and currency. Consider exporting first.</string>
+    <string name="export_done">Saved.</string>
+    <string name="import_failed">That file couldn\'t be imported.</string>
+    <plurals name="restored_count">
+        <item quantity="one">Restored %1$d entry and %2$d periodic costs.</item>
+        <item quantity="other">Restored %1$d entries and %2$d periodic costs.</item>
+    </plurals>
+    <plurals name="imported_count">
+        <item quantity="one">Imported %1$d transaction.</item>
+        <item quantity="other">Imported %1$d transactions.</item>
+    </plurals>
+    <plurals name="skipped_lines">
+        <item quantity="one">%1$d line was skipped.</item>
+        <item quantity="other">%1$d lines were skipped.</item>
+    </plurals>
+    <string name="whats_new">What\'s new</string>
+    <string name="version">Version</string>
+    <string name="version_x">Version %1$s</string>
+    <string name="installed">Installed</string>
+    <string name="license">License</string>
+    <string name="license_name">GNU GPL v3.0 or later</string>
+    <string name="source_code">Source code</string>
+    <string name="privacy_footer">Obol has no internet permission. Your budget never leaves this device unless you export it.</string>
+
+    <!-- Categories -->
+    <string name="categories_explainer">Hidden categories disappear from pickers but keep their history. Deleting one moves its items to Uncategorized.</string>
+    <string name="add_category">Add category</string>
+    <string name="edit_category">Edit category</string>
+    <string name="name">Name</string>
+    <string name="colour">Colour</string>
+    <string name="icon">Icon</string>
+    <string name="hidden">Hidden</string>
+    <string name="delete_category_title">Delete “%1$s”?</string>
+    <string name="delete_category_body">Its transactions and periodic costs aren\'t deleted. They move to Uncategorized.</string>
+
+    <!-- Default categories (seeded once, in the device language at first launch) -->
+    <string name="category_home">Rent &amp; Home</string>
+    <string name="category_transport">Car &amp; Transport</string>
+    <string name="category_food">Food</string>
+    <string name="category_bills">Bills</string>
+    <string name="category_utilities">Utilities</string>
+    <string name="category_discretionary">Discretionary</string>
+    <string name="category_savings">Savings</string>
+    <string name="category_health">Health &amp; Supplements</string>
+</resources>

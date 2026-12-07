@@ -1,0 +1,20 @@
+<p>Obol is a calm, minimalist budgeting app that keeps your money data on your phone and nowhere else. It has no internet permission at all.</p>
+
+<p><b>Monthly budget cap</b><br/>
+Set how much you want to spend each month and see what's left at a glance, with a pace marker that shows whether you're on track and a projection of where the month will land.</p>
+
+<p><b>Simple or Detailed</b><br/>
+Simple mode is pure cashflow: money in, money out. Detailed mode adds categories with icons and colours. Switch any time: nothing is ever deleted, and items from Simple mode appear as "Uncategorized".</p>
+
+<p><b>Periodic expenses, amortized</b><br/>
+Some things you buy every 3.5 months, every 6 weeks or once a year. Obol spreads their cost evenly so every month carries its fair share ($50 every 3.5 months counts as $14.29 a month) and never double-counts the lump-sum purchase when you log it.</p>
+
+<p><b>Yours to keep</b></p>
+<ul>
+<li>JSON backup and restore</li>
+<li>CSV export and import for spreadsheets</li>
+<li>Any currency, formatted for your locale</li>
+<li>Material You colours, five curated palettes and pure-black AMOLED mode</li>
+</ul>
+
+<p>Free software under the GNU GPL v3.</p>
