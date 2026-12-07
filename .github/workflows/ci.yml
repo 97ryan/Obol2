@@ -82,7 +82,7 @@ jobs:
       - name: Print screenshots (base64, for remote review)
         if: always()
         run: |
-          for f in app/build/screenshots/*.png; do
+          for f in app/build/screenshots/*.png app/schemas/*/*.json; do
             [ -f "$f" ] || continue
             echo "SHOT-BEGIN $(basename "$f")"
             base64 -w0 "$f" | fold -w 16000

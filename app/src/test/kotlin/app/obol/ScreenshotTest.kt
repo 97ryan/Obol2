@@ -40,7 +40,7 @@ import java.time.LocalDate
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = "w400dp-h860dp-xhdpi")
+@Config(sdk = [35], qualifiers = "en-rCA-w400dp-h860dp-xhdpi")
 class ScreenshotTest {
 
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
