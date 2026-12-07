@@ -92,6 +92,7 @@ android {
 
     testOptions {
         unitTests.isReturnDefaultValues = true
+        unitTests.isIncludeAndroidResources = true // for Robolectric screenshots
     }
 }
 
@@ -104,6 +105,18 @@ kotlin {
 room {
     // Exported schemas are committed so database migrations stay reviewable.
     schemaDirectory("$projectDir/schemas")
+}
+
+// Screenshot tests boot a full Robolectric Android runtime, so they only run
+// when asked for: ./gradlew testDebugUnitTest -Pobol.screenshots=true
+tasks.withType<Test>().configureEach {
+    val screenshots = providers.gradleProperty("obol.screenshots").orNull == "true"
+    if (screenshots) {
+        filter { includeTestsMatching("app.obol.ScreenshotTest") }
+        maxHeapSize = "2g"
+    } else {
+        exclude("**/ScreenshotTest*")
+    }
 }
 
 // Baseline profiles are generated non-deterministically, which breaks
@@ -141,4 +154,9 @@ dependencies {
     testImplementation(libs.junit)
     testImplementation(libs.kotlin.test)
     testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(platform(libs.compose.bom))
+    testImplementation(libs.compose.ui.test.junit4)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.androidx.test.ext.junit)
+    debugImplementation(libs.compose.ui.test.manifest)
 }
