@@ -104,9 +104,9 @@
     <!-- Periodic -->
     <string name="add_periodic">Add periodic</string>
     <string name="amortized_per_month">Amortized per month</string>
-    <string name="amortized_explainer">Lumpy purchases spread evenly so they never spike a single month. That\'s %1$s a year.</string>
+    <string name="amortized_explainer">Recurring and lumpy costs, spread evenly so no month gets a spike. That\'s %1$s a year. Fixed monthly bills like rent work great here too.</string>
     <string name="empty_periodic_title">No periodic costs yet</string>
-    <string name="empty_periodic_body">Add things you buy every few weeks or months, like supplements, car services or annual plans, and Obol will budget a fair share each month.</string>
+    <string name="empty_periodic_body">Add anything you pay on a cycle: rent every month, supplements every 3.5 months, a car service every 6 months, a yearly plan. Obol budgets a fair share each month, so big bills never skew your pace.</string>
     <string name="stopped">Stopped</string>
     <string name="per_month">/ month</string>
     <string name="per_month_short">/mo</string>

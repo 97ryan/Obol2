@@ -71,15 +71,29 @@ class BudgetCalculatorTest {
         )
     }
 
-    @Test fun `daily allowance and projection`() {
+    @Test fun `daily allowance`() {
         val s = BudgetCalculator.summarize(
             june, 300000, listOf(tx(60000, 1)), emptyList(), LocalDate.of(2026, 6, 11),
         )
         // 2400 left over 20 days (11th..30th inclusive)
         assertEquals(20, s.daysRemaining)
         assertEquals(12000L, s.dailyAllowanceCents)
-        // 600 over 11 days -> 1636.36 over 30
-        assertEquals(163636L, s.projectedCents)
+    }
+
+    @Test fun `projection ignores the single biggest day so rent isn't extrapolated`() {
+        val s = BudgetCalculator.summarize(
+            june, 300000,
+            listOf(tx(145000, 1), tx(1000, 2), tx(2000, 5), tx(1000, 5)),
+            listOf(supplements),
+            LocalDate.of(2026, 6, 11),
+        )
+        // Rate excludes day 1: 40 over 10 days = 4/day; 19 days left -> +76.
+        assertEquals(149000L + 7600L + 1429L, s.projectedCents)
+        assertEquals(true, s.hasProjection)
+        assertEquals(
+            false,
+            BudgetCalculator.summarize(june, 1, emptyList(), emptyList(), LocalDate.of(2026, 6, 2)).hasProjection,
+        )
     }
 
     @Test fun `past month is fully elapsed`() {

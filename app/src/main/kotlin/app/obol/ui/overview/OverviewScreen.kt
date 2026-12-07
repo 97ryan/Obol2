@@ -252,7 +252,7 @@ private fun PaceLine(summary: MonthSummary, isCurrentMonth: Boolean, formatter: 
             formatter.format(summary.dailyAllowanceCents),
             summary.daysRemaining,
         )
-        else -> stringResource(R.string.projected, formatter.format(summary.projectedCents))
+        else -> null
     }
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
         if (isCurrentMonth && title.isNotEmpty()) {
@@ -260,8 +260,8 @@ private fun PaceLine(summary: MonthSummary, isCurrentMonth: Boolean, formatter: 
                 Text(it, style = MaterialTheme.typography.titleSmall, color = color)
             }
         }
-        Text(detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        if (isCurrentMonth && summary.dailyAllowanceCents > 0) {
+        detail?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+        if (isCurrentMonth && summary.hasProjection) {
             Text(
                 stringResource(R.string.projected, formatter.format(summary.projectedCents)),
                 style = MaterialTheme.typography.bodySmall,
@@ -312,6 +312,7 @@ private fun StatTile(
                 signed = signed && cents != 0L,
                 style = MaterialTheme.typography.titleMedium,
                 color = accent,
+                autoShrink = true,
             )
         }
     }

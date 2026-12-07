@@ -11,7 +11,11 @@ import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
@@ -39,14 +43,38 @@ fun MoneyText(
     color: Color = Color.Unspecified,
     compact: Boolean = false,
     signed: Boolean = false,
+    autoShrink: Boolean = false,
 ) {
     val text = when {
         signed -> formatter.formatSigned(cents)
         compact -> formatter.formatCompact(cents)
         else -> formatter.format(cents)
     }
-    Text(text = text, modifier = modifier, style = style, color = color, maxLines = 1)
+    if (!autoShrink) {
+        Text(text = text, modifier = modifier, style = style, color = color, maxLines = 1, softWrap = false)
+        return
+    }
+    // Step the font down until the full amount fits: money is never clipped.
+    var scaled by remember(text, style) { mutableStateOf(style) }
+    var fits by remember(text, style) { mutableStateOf(false) }
+    Text(
+        text = text,
+        modifier = modifier.drawWithContent { if (fits) drawContent() },
+        style = scaled,
+        color = color,
+        maxLines = 1,
+        softWrap = false,
+        onTextLayout = { layout ->
+            if (layout.didOverflowWidth && scaled.fontSize.value > MIN_SHRINK_SP) {
+                scaled = scaled.copy(fontSize = scaled.fontSize * 0.9f)
+            } else {
+                fits = true
+            }
+        },
+    )
 }
+
+private const val MIN_SHRINK_SP = 9f
 
 /**
  * A large figure that rolls vertically when it changes: up when the value

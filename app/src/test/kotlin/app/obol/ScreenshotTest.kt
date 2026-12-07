@@ -63,11 +63,11 @@ class ScreenshotTest {
         shot("02-overview-light")
 
         click("Activity")
-        waitForText("Paycheque")
+        waitForText("Expenses")
         shot("03-activity")
 
         click("Periodic")
-        waitForText("Car service")
+        waitForText("Amortized per month")
         shot("04-periodic")
 
         click("Supplements")
@@ -108,6 +108,7 @@ class ScreenshotTest {
         )
         c.periodicExpenseRepository.upsert(periodic("Car service", 12_000, "6", IntervalUnit.MONTHS, cat("car"), today.minusMonths(2)))
         c.periodicExpenseRepository.upsert(periodic("Contact lenses", 9_000, "12", IntervalUnit.WEEKS, cat("health"), today.minusWeeks(11)))
+        c.periodicExpenseRepository.upsert(periodic("Rent", 145_000, "1", IntervalUnit.MONTHS, cat("home"), month))
         c.periodicExpenseRepository.upsert(periodic("Domain renewal", 2_500, "1", IntervalUnit.YEARS, cat("bag"), today.minusMonths(5)))
 
         val tx = c.transactionRepository
@@ -115,7 +116,6 @@ class ScreenshotTest {
         fun add(cents: Long, d: Int, note: String, category: Long?, type: TransactionType = TransactionType.EXPENSE) =
             Transaction(amountCents = cents, type = type, categoryId = category, note = note, date = day(d), createdAtMillis = ++t)
         tx.upsert(add(320_000, 1, "Paycheque", null, TransactionType.INCOME))
-        tx.upsert(add(145_000, 1, "Rent", cat("home")))
         tx.upsert(add(8_640, 2, "Groceries", cat("food")))
         tx.upsert(add(7_420, 3, "Hydro", cat("bolt")))
         tx.upsert(add(6_210, 4, "Gas", cat("car")))

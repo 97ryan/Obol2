@@ -25,14 +25,23 @@ data class MonthSummary(
     val amortizedPurchasesCents: Long,
     /** Ideal cumulative spend by the reference day if spending were even. */
     val expectedByNowCents: Long,
-    /** Linear projection of one-off spend to month end + fixed amortized. */
+    /** Estimated month-end total (see BudgetCalculator.project). */
     val projectedCents: Long,
     val daysInMonth: Int,
+    /** Days of the month that have passed, including today. */
+    val elapsedDays: Int,
     /** Days left including today (0 for past months). */
     val daysRemaining: Int,
     val pace: Pace,
 ) {
     val totalSpentCents: Long get() = oneOffSpentCents + amortizedCents
+
+    /** A projection from fewer than three days of data is mostly noise. */
+    val hasProjection: Boolean get() = elapsedDays in MIN_DAYS_FOR_PROJECTION until daysInMonth
+
+    companion object {
+        const val MIN_DAYS_FOR_PROJECTION = 3
+    }
     val remainingCents: Long get() = capCents - totalSpentCents
     val netCashflowCents: Long get() = incomeCents - oneOffSpentCents - amortizedPurchasesCents
 
@@ -109,8 +118,7 @@ object BudgetCalculator {
         // is spread over time when computing the even-pace line and projection.
         val flexibleCap = (capCents - amortized).coerceAtLeast(0)
         val expectedByNow = amortized + prorate(flexibleCap, elapsedDays, daysInMonth)
-        val projected = amortized + if (elapsedDays == 0) oneOff
-        else prorate(oneOff, daysInMonth, elapsedDays)
+        val projected = amortized + project(inMonth, oneOff, elapsedDays, daysInMonth)
 
         val total = oneOff + amortized
         val pace = when {
@@ -136,6 +144,7 @@ object BudgetCalculator {
             expectedByNowCents = expectedByNow,
             projectedCents = projected,
             daysInMonth = daysInMonth,
+            elapsedDays = elapsedDays,
             daysRemaining = daysRemaining,
             pace = pace,
         )
@@ -182,6 +191,24 @@ object BudgetCalculator {
                 transactionCount = counts[key] ?: 0,
             )
         }.sortedByDescending { it.totalCents }
+    }
+
+    /**
+     * Month-end estimate of one-off spending: what's spent so far plus a daily
+     * rate for the days left. The single biggest day is left out of the rate
+     * (it's usually a lump like rent or a big shop) so one large purchase
+     * doesn't get extrapolated as if it happened every day.
+     */
+    private fun project(inMonth: List<Transaction>, oneOff: Long, elapsedDays: Int, daysInMonth: Int): Long {
+        if (elapsedDays <= 0) return oneOff
+        val daily = inMonth
+            .filter { it.type == TransactionType.EXPENSE && !it.isAmortizedPurchase }
+            .groupBy { it.date }
+            .mapValues { (_, list) -> list.sumOf { it.amountCents } }
+        val biggestDay = if (elapsedDays >= 2) daily.values.maxOrNull() ?: 0L else 0L
+        val rateDays = if (elapsedDays >= 2) elapsedDays - 1 else elapsedDays
+        val rest = daysInMonth - elapsedDays
+        return oneOff + prorate(oneOff - biggestDay, rest, rateDays)
     }
 
     /** amount × numerator / denominator, rounded half-even, exact integer maths. */
