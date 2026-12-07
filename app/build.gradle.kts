@@ -29,7 +29,10 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "app.obol"
+        // Store/install ID. "obol2" so it can sit alongside the original Obol
+        // app on the same device. Permanent once released — never change it.
+        // (The Kotlin package/namespace stays app.obol; that's internal.)
+        applicationId = "app.obol2"
         minSdk = 26
         targetSdk = 36
         versionCode = 1

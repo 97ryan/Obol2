@@ -71,7 +71,7 @@ jobs:
           src=$(ls app/build/outputs/apk/release/app-release.apk 2>/dev/null \
             || ls app/build/outputs/apk/release/app-release-unsigned.apk)
           case "$src" in *unsigned*) suffix="-unsigned" ;; *) suffix="" ;; esac
-          name="Obol-${GITHUB_REF_NAME}${suffix}.apk"
+          name="Obol2-${GITHUB_REF_NAME}${suffix}.apk"
           mv "$src" "$name"
           sha256sum "$name" > "$name.sha256"
           echo "file=$name" >> "$GITHUB_OUTPUT"

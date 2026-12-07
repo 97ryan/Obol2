@@ -1,9 +1,9 @@
-# Obol
+# Obol 2
 
-**A minimalist, private, offline budget for Android.** Free software under the GPLv3.
+**A minimalist, private, offline budget for Android.** Package ID `app.obol2`, so it installs alongside the original Obol. Free software under the GPLv3.
 
 <!-- Badges: uncomment once published -->
-<!-- [![F-Droid](https://img.shields.io/f-droid/v/app.obol.svg)](https://f-droid.org/packages/app.obol/) -->
+<!-- [![F-Droid](https://img.shields.io/f-droid/v/app.obol2.svg)](https://f-droid.org/packages/app.obol2/) -->
 [![Release](https://img.shields.io/github/v/release/97ryan/Obol2?include_prereleases&label=GitHub%20release)](https://github.com/97ryan/Obol2/releases)
 [![CI](https://github.com/97ryan/Obol2/actions/workflows/ci.yml/badge.svg)](https://github.com/97ryan/Obol2/actions/workflows/ci.yml)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
@@ -113,7 +113,7 @@ CI runs this on every push and uploads the PNGs as the `screenshots` artifact.
    git tag v1.0.0 && git push origin v1.0.0
    ```
 
-`release.yml` runs the tests, builds the release APK, names it `Obol-v1.0.0.apk` and publishes a GitHub Release with auto-generated notes.
+`release.yml` runs the tests, builds the release APK, names it `Obol2-v1.0.0.apk` and publishes a GitHub Release with auto-generated notes.
 
 ### Signing (optional)
 
@@ -126,7 +126,7 @@ Add these repository secrets (*Settings → Secrets and variables → Actions*):
 | `KEY_ALIAS` | key alias |
 | `KEY_PASSWORD` | key password |
 
-Without them the workflow still succeeds and publishes `Obol-vX.Y.Z-unsigned.apk`. Android won't install an unsigned APK, so set the secrets before your first real release. Locally, export `KEYSTORE_PATH`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` and `KEY_PASSWORD` to sign.
+Without them the workflow still succeeds and publishes `Obol2-vX.Y.Z-unsigned.apk`. Android won't install an unsigned APK, so set the secrets before your first real release. Locally, export `KEYSTORE_PATH`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` and `KEY_PASSWORD` to sign.
 
 ## F-Droid notes
 
