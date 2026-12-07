@@ -29,7 +29,7 @@ abstract class ObolDatabase : RoomDatabase() {
     }
 
     /** Seeds the default categories, localised, the first time the DB is created. */
-    private class SeedCallback(private val context: Context) : Callback() {
+    private class SeedCallback(private val context: Context) : RoomDatabase.Callback() {
         override fun onCreate(db: SupportSQLiteDatabase) {
             DefaultCategories.all.forEachIndexed { index, seed ->
                 val values = ContentValues().apply {
