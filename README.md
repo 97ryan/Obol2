@@ -8,6 +8,13 @@
 [![CI](https://github.com/97ryan/Obol2/actions/workflows/ci.yml/badge.svg)](https://github.com/97ryan/Obol2/actions/workflows/ci.yml)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 
+<p align="center">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1-overview-light.png" width="23%" alt="Overview">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2-periodic.png" width="23%" alt="Periodic expenses">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3-periodic-editor.png" width="23%" alt="Amortization editor">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5-overview-dark.png" width="23%" alt="Dark mode">
+</p>
+
 An *obol* was a small silver coin in ancient Greece, the everyday unit of spending. Obol the app helps you keep the everyday spending in check:
 
 - **Monthly budget cap**: remaining balance, a pace marker and a month-end projection.
@@ -85,6 +92,16 @@ Obol2/
 | `periodic_expenses` | `id`, `name`, `total_cost_cents`, `category_id` → categories (SET NULL), `interval_value` (TEXT, exact decimal), `interval_unit`, `start_epoch_day`, `end_epoch_day`, `last_purchase_epoch_day` |
 
 Deleting a category moves its items to *Uncategorized* (never deletes them). *Stopping* a periodic cost keeps its history; *deleting* it removes it and its logged purchases.
+
+### Screenshots
+
+The images above are rendered from the real app (real Room database and DataStore, seeded with a sample month) on the JVM with Robolectric. No emulator needed:
+
+```bash
+./gradlew testDebugUnitTest -Pobol.screenshots=true   # → app/build/screenshots/
+```
+
+CI runs this on every push and uploads the PNGs as the `screenshots` artifact.
 
 ## Releasing
 
